@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Veterinaria Huellitas & Amor | Con Sasha</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFDF8',
+                        sage: {
+                            light: '#E6F2EC',
+                            DEFAULT: '#7EB09B',
+                            dark: '#4D806B'
+                        },
+                        coral: {
+                            light: '#FFEAE3',
+                            DEFAULT: '#FF7E5F',
+                            dark: '#E86141'
+                        },
+                        charcoal: '#2D3748',
+                        warmgray: '#64748B'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style id="main-styles">
+        /* ==========================================
+           ARCHIVO: styles.css
+           Estilos personalizados y animaciones de Sasha
+           ========================================== */
+        :root {
+            --bg-cream: #FFFDF8;
+            --sage-primary: #7EB09B;
+            --sage-light: #E6F2EC;
+            --coral-primary: #FF7E5F;
+            --text-dark: #2D3748;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Fondo sutil con huellitas */
+        .paw-pattern {
+            background-image: radial-gradient(#7EB09B 1px, transparent 1px), radial-gradient(#FF7E5F 1px, #FFFDF8 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            opacity: 0.04;
+        }
+
+        /* Animaciones de Sasha (SVG) */
+        @keyframes tailWag {
+            0%, 100% { transform: rotate(-12deg); }
+            50% { transform: rotate(22deg); }
+        }
+
+        @keyframes tailWagFast {
+            0%, 100% { transform: rotate(-25deg); }
+            50% { transform: rotate(35deg); }
+        }
+
+        @keyframes earTwitchLeft {
+            0%, 90%, 100% { transform: rotate(0deg); }
+            95% { transform: rotate(-14deg); }
+        }
+
+        @keyframes earTwitchRight {
+            0%, 85%, 100% { transform: rotate(0deg); }
+            90% { transform: rotate(14deg); }
+        }
+
+        @keyframes sashaFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes barkBounce {
+            0%, 100% { transform: scale(1) translateY(0); }
+            30% { transform: scale(1.08, 0.92) translateY(4px); }
+            60% { transform: scale(0.95, 1.08) translateY(-12px); }
+        }
+
+        @keyframes heartFloat {
+            0% { opacity: 1; transform: translateY(0) scale(0.5); }
+            100% { opacity: 0; transform: translateY(-50px) scale(1.3); }
+        }
+
+        .sasha-tail {
+            transform-origin: 45px 115px;
+            animation: tailWag 1.2s ease-in-out infinite;
+        }
+
+        .sasha-happy .sasha-tail {
+            animation: tailWagFast 0.25s ease-in-out infinite;
+        }
+
+        .sasha-ear-left {
+            transform-origin: 55px 45px;
+            animation: earTwitchLeft 5s infinite;
+        }
+
+        .sasha-ear-right {
+            transform-origin: 105px 45px;
+            animation: earTwitchRight 6s infinite;
+        }
+
+        .sasha-body-anim {
+            animation: sashaFloat 3s ease-in-out infinite;
+        }
+
+        .sasha-barking {
+            animation: barkBounce 0.5s ease-out;
+        }
+
+        .floating-heart {
+            position: absolute;
+            pointer-events: none;
+            animation: heartFloat 1.2s ease-out forwards;
+            font-size: 1.4rem;
+            z-index: 60;
+        }
+
+        /* Burbuja de diálogo de Sasha */
+        .speech-bubble {
+            position: relative;
+            background: #ffffff;
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 25px -5px rgba(45, 55, 72, 0.12), 0 4px 10px -2px rgba(45, 55, 72, 0.06);
+            border: 2px solid #E6F2EC;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 45px;
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: #ffffff transparent;
+            display: block;
+            width: 0;
+        }
+
+        /* Tarjetas interactivas */
+        .service-card {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(126, 176, 155, 0.18), 0 8px 10px -6px rgba(126, 176, 155, 0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFDF8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBE3D8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7EB09B;
+        }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-coral-light selection:text-coral-dark">
+
+    <!-- Patrón de fondo decorativo -->
+    <div class="fixed inset-0 paw-pattern pointer-events-none z-0"></div>
+
+    <!-- ==========================================
+         NAVBAR PEGAJOSA
+         ========================================== -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sage-light transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-sage flex items-center justify-center text-white shadow-md group-hover:bg-coral transition-colors duration-300">
+                        <i class="fa-solid fa-paw text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-xl sm:text-2xl text-charcoal tracking-tight block leading-none">
+                            Huellitas <span class="text-coral">&</span> Amor
+                        </span>
+                        <span class="text-xs font-bold text-sage-dark tracking-wider uppercase">Clínica Veterinaria</span>
+                    </div>
+                </a>
+
+                <!-- Navegación Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="font-bold text-charcoal hover:text-coral transition-colors">Inicio</a>
+                    <a href="#servicios" class="font-bold text-charcoal hover:text-coral transition-colors">Servicios</a>
+                    <a href="#equipo" class="font-bold text-charcoal hover:text-coral transition-colors">Nuestro Equipo</a>
+                    <a href="#tips" class="font-bold text-charcoal hover:text-coral transition-colors">Tips de Sasha</a>
+                    <a href="#preguntale-sasha" class="font-bold text-charcoal hover:text-coral transition-colors">Pregúntale a Sasha</a>
+                    <a href="#agendar" class="font-bold text-charcoal hover:text-coral transition-colors">Agendar Cita</a>
+                </nav>
+
+                <!-- Botones de Acción -->
+                <div class="flex items-center gap-3">
+                    <button onclick="triggerEmergencyModal()" class="bg-coral/15 hover:bg-coral text-coral-dark hover:text-white font-bold px-4 py-2.5 rounded-full text-sm transition-all flex items-center gap-2 border border-coral/30">
+                        <span class="relative flex h-2.5 w-2.5">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-coral-dark"></span>
+                        </span>
+                        <span class="hidden sm:inline">Urgencias</span> 24/7
+                    </button>
+
+                    <!-- Botón Menú Móvil -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl bg-sage-light text-sage-dark hover:bg-sage hover:text-white transition">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-sage-light px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#inicio" class="block px-4 py-2.5 rounded-xl font-bold text-charcoal hover:bg-sage-light">Inicio</a>
+            <a href="#servicios" class="block px-4 py-2.5 rounded-xl font-bold text-charcoal hover:bg-sage-light">Servicios</a>
+            <a href="#equipo" class="block px-4 py-2.5 rounded-xl font-bold text-charcoal hover:bg-sage-light">Nuestro Equipo</a>
+            <a href="#tips" class="block px-4 py-2.5 rounded-xl font-bold text-charcoal hover:bg-sage-light">Tips de Sasha</a>
+            <a href="#preguntale-sasha" class="block px-4 py-2.5 rounded-xl font-bold text-charcoal hover:bg-sage-light">Pregúntale a Sasha</a>
+            <a href="#agendar" class="block px-4 py-2.5 rounded-xl font-bold bg-coral text-white text-center mt-2">Agendar Cita</a>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         SECCIÓN HERO (INICIO)
+         ========================================== -->
+    <section id="inicio" data-sasha-section="inicio" class="relative z-10 pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Columna Texto -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage-light text-sage-dark font-bold text-sm shadow-sm">
+                        <i class="fa-solid fa-heart text-coral"></i>
+                        <span>Cuidado veterinario libre de estrés</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-bold text-charcoal leading-tight">
+                        Donde cada patita recibe <span class="text-coral underline decoration-sage/50 decoration-wavy underline-offset-8">amor y salud</span>
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-warmgray max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        En <strong>Huellitas & Amor</strong> tratamos a tu mejor amigo como parte de nuestra familia. ¡Deja que nuestra anfitriona <strong>Sasha</strong> te guíe por nuestros servicios!
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#agendar" class="w-full sm:w-auto px-8 py-4 rounded-full bg-coral hover:bg-coral-dark text-white font-bold text-lg shadow-lg shadow-coral/30 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            Agendar Consulta
+                        </a>
+                        <button onclick="petSasha()" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white hover:bg-sage-light text-charcoal font-bold text-lg border-2 border-sage/40 transition-all flex items-center justify-center gap-2">
+                            <span>🐾</span> Saludar a Sasha
+                        </button>
+                    </div>
+
+                    <!-- Estadísticas rápidas -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-sage-light/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display font-bold text-2xl sm:text-3xl text-sage-dark">+5,000</p>
+                            <p class="text-xs sm:text-sm text-warmgray font-semibold">Pacientes Felices</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-2xl sm:text-3xl text-coral">4.9 ★</p>
+                            <p class="text-xs sm:text-sm text-warmgray font-semibold">Calificación Google</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-2xl sm:text-3xl text-sage-dark">24/7</p>
+                            <p class="text-xs sm:text-sm text-warmgray font-semibold">Atención Urgencias</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Visual / Tarjeta Presentación Sasha -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative bg-gradient-to-br from-sage-light via-white to-coral-light rounded-[2.5rem] p-8 shadow-xl border-4 border-white">
+                        <!-- Decoración flotante -->
+                        <div class="absolute -top-5 -right-5 bg-coral text-white w-16 h-16 rounded-2xl rotate-12 flex flex-col items-center justify-center shadow-lg font-display">
+                            <span class="text-xs uppercase font-bold">Guía</span>
+                            <span class="text-lg font-bold leading-none">100%</span>
+                        </div>
+
+                        <div class="text-center space-y-4">
+                            <div class="w-48 h-48 mx-auto bg-white rounded-full p-4 shadow-inner flex items-center justify-center relative overflow-hidden border-4 border-sage/30">
+                                <!-- Ilustración Estática de Presentación de Sasha (Navideña) -->
+                                <svg viewBox="0 0 160 160" class="w-full h-full">
+                                    <circle cx="80" cy="85" r="55" fill="#FDE68A" opacity="0.4"/>
+                                    <!-- Orejas -->
+                                    <path d="M45 55 C25 45, 20 85, 38 92 Z" fill="#C68B59"/>
+                                    <path d="M115 55 C135 45, 140 85, 122 92 Z" fill="#C68B59"/>
+                                    <!-- Cabeza -->
+                                    <ellipse cx="80" cy="78" rx="40" ry="36" fill="#F3C68F"/>
+                                    <!-- Gorrito de Santa Claus de Sasha -->
+                                    <g transform="translate(80, 44)">
+                                        <path d="M-28 5 C-22 -24, 14 -28, 32 -6 C38 1, 42 8, 38 12 C32 9, 24 3, 24 5 Z" fill="#DC2626"/>
+                                        <path d="M-12 -16 C4 -22, 22 -14, 32 -6" stroke="#B91C1C" stroke-width="2" fill="none" opacity="0.5"/>
+                                        <rect x="-32" y="0" width="60" height="12" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+                                        <circle cx="38" cy="11" r="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+                                    </g>
+                                    <!-- Mancha en ojo -->
+                                    <circle cx="96" cy="70" r="14" fill="#C68B59" opacity="0.65"/>
+                                    <!-- Ojos -->
+                                    <circle cx="64" cy="72" r="5.5" fill="#2D3748"/>
+                                    <circle cx="66" cy="70" r="2" fill="#FFF"/>
+                                    <circle cx="96" cy="72" r="5.5" fill="#2D3748"/>
+                                    <circle cx="98" cy="70" r="2" fill="#FFF"/>
+                                    <!-- Hocico -->
+                                    <ellipse cx="80" cy="88" rx="14" ry="10" fill="#FFFDF8"/>
+                                    <ellipse cx="80" cy="84" rx="6" ry="4.5" fill="#2D3748"/>
+                                    <!-- Sonrisa y lengua -->
+                                    <path d="M72 92 Q80 98 88 92" stroke="#2D3748" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                    <path d="M76 94 Q80 105 84 94" fill="#FF7E5F"/>
+                                    <!-- Pañuelo Navideño Festivo con Cascabel Dorado -->
+                                    <path d="M48 108 Q80 122 112 108 L95 135 L65 135 Z" fill="#DC2626"/>
+                                    <path d="M48 108 Q80 122 112 108" stroke="#15803D" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                                    <circle cx="80" cy="120" r="5.5" fill="#FBBF24" stroke="#B45309" stroke-width="1.2"/>
+                                    <circle cx="80" cy="121.5" r="1.3" fill="#78350F"/>
+                                </svg>
+                            </div>
+                            
+                            <div>
+                                <span class="px-3 py-1 rounded-full bg-coral/15 text-coral-dark text-xs font-extrabold uppercase tracking-wider">Anfitriona Oficial</span>
+                                <h3 class="text-2xl font-display font-bold text-charcoal mt-1">¡Hola! Soy Sasha 🐶</h3>
+                                <p class="text-warmgray text-sm mt-1">
+                                    "Me encontrarás en la esquina inferior derecha acompañándote mientras exploras la clínica. ¡Haz clic en mí cuando quieras un consejo o mimos!"
+                                </p>
+                            </div>
+
+                            <div class="bg-white/80 rounded-2xl p-3 flex items-center justify-around text-xs font-bold text-charcoal border border-sage/20">
+                                <span>🩺 Especialista en Abrazos</span>
+                                <span>🦴 Catadora de Premios</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECCIÓN SERVICIOS VETERINARIOS
+         ========================================== -->
+    <section id="servicios" data-sasha-section="servicios" class="relative z-10 py-20 bg-white/70 border-y border-sage-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-coral font-extrabold tracking-wider uppercase text-sm">Cuidado Integral</span>
+                <h2 class="text-3xl sm:text-4xl font-display font-bold text-charcoal">Nuestros Servicios Veterinarios</h2>
+                <p class="text-warmgray text-lg">Haz clic en cualquier servicio para ver qué incluye y cómo preparamos a tu mascota sin miedo.</p>
+            </div>
+
+            <!-- Grid de Servicios -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="services-grid">
+                <!-- Las tarjetas se renderizan dinámicamente con JS para permitir interacción rica -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECCIÓN EQUIPO E INSTALACIONES
+         ========================================== -->
+    <section id="equipo" data-sasha-section="equipo" class="relative z-10 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+                <div>
+                    <span class="text-sage-dark font-extrabold tracking-wider uppercase text-sm">Manos Expertas</span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-bold text-charcoal mt-1">Conoce a Nuestro Equipo</h2>
+                </div>
+                <p class="text-warmgray max-w-md">
+                    Contamos con consultorios separados para perros y gatos, difusores de feromonas relajantes y mucho cariño.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Doctora 1 -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-sage-light hover:border-sage transition-all group">
+                    <div class="h-56 rounded-2xl bg-sage-light mb-5 overflow-hidden relative flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/400x300/E6F2EC/4D806B?text=Dra.+Valeria';"
+                             alt="Dra. Valeria Mendoza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute bottom-3 left-3 bg-white/95 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-sage-dark">Medicina Interna</span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-charcoal">Dra. Valeria Mendoza</h3>
+                    <p class="text-sm text-coral font-bold mb-2">Directora Médica • 10 años exp.</p>
+                    <p class="text-warmgray text-sm">Especialista en medicina preventiva y bienestar animal. Mamá humana de Sasha.</p>
+                </div>
+
+                <!-- Doctor 2 -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-sage-light hover:border-sage transition-all group">
+                    <div class="h-56 rounded-2xl bg-coral-light mb-5 overflow-hidden relative flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/400x300/FFEAE3/E86141?text=Dr.+Mateo';"
+                             alt="Dr. Mateo Ríos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute bottom-3 left-3 bg-white/95 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-coral-dark">Cirugía y Diagnóstico</span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-charcoal">Dr. Mateo Ríos</h3>
+                    <p class="text-sm text-coral font-bold mb-2">Cirujano Veterinario • 8 años exp.</p>
+                    <p class="text-warmgray text-sm">Experto en cirugía de mínima invasión y ecografía diagnóstica de alta precisión.</p>
+                </div>
+
+                <!-- Doctora 3 -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-sage-light hover:border-sage transition-all group">
+                    <div class="h-56 rounded-2xl bg-sage-light mb-5 overflow-hidden relative flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/400x300/E6F2EC/4D806B?text=Dra.+Sof%C3%ADa';"
+                             alt="Dra. Sofía Castillo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute bottom-3 left-3 bg-white/95 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-sage-dark">Felinos y Nutrición</span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-charcoal">Dra. Sofía Castillo</h3>
+                    <p class="text-sm text-coral font-bold mb-2">Especialista Cat-Friendly</p>
+                    <p class="text-warmgray text-sm">Dedicada a que los gatitos tengan visitas tranquilas, sin estrés y con dietas personalizadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECCIÓN TIPS DE SASHA (INTERACTIVA)
+         ========================================== -->
+    <section id="tips" data-sasha-section="tips" class="relative z-10 py-16 bg-sage-light/60 border-y border-sage/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[2rem] p-8 sm:p-10 shadow-lg border-2 border-sage/30 flex flex-col md:flex-row items-center gap-8">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-coral-light flex-shrink-0 flex items-center justify-center text-5xl shadow-inner">
+                    💡
+                </div>
+                <div class="flex-1 text-center md:text-left space-y-3">
+                    <div class="inline-block px-3 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-extrabold uppercase">
+                        El Rincón de Sasha
+                    </div>
+                    <h3 class="text-2xl font-display font-bold text-charcoal" id="tip-title">
+                        ¿Sabías que los perros sudan por las almohadillas?
+                    </h3>
+                    <p class="text-warmgray leading-relaxed" id="tip-content">
+                        En días calurosos, evita pasear a tu peludo sobre el asfalto caliente al mediodía. ¡Haz la prueba de los 5 segundos con el dorso de tu mano en el suelo!
+                    </p>
+                </div>
+                <div class="flex-shrink-0">
+                    <button onclick="nextSashaTip()" class="px-6 py-3.5 rounded-2xl bg-sage hover:bg-sage-dark text-white font-bold shadow-md transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-shuffle"></i>
+                        Otro Tip de Sasha
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECCIÓN PREGÚNTALE A SASHA (CONSULTORIO Q&A)
+         ========================================== -->
+    <section id="preguntale-sasha" data-sasha-section="preguntas" class="relative z-10 py-20 bg-white/80 border-b border-sage-light">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-coral-light text-coral-dark font-extrabold uppercase tracking-wider text-xs">
+                    <i class="fa-solid fa-comments"></i> Consultorio Interactivo
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-display font-bold text-charcoal">Pregúntale a Sasha 🐶💬</h2>
+                <p class="text-warmgray">¿Tienes dudas sobre alimentos, cuidados o comportamiento de tu mascota? Escríbelo aquí y Sasha te responderá con mucho cariño.</p>
+            </div>
+
+            <div class="bg-cream rounded-[2.5rem] p-6 sm:p-8 shadow-xl border-2 border-sage/30">
+                <!-- Preguntas Rápidas Sugeridas -->
+                <div class="mb-5">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-sage-dark mb-2.5">Preguntas frecuentes (haz clic para probar):</p>
+                    <div class="flex flex-wrap gap-2" id="sasha-quick-questions">
+                        <button type="button" onclick="askQuickQuestion('¿Mi perro puede tomar café?')" class="px-3.5 py-2 rounded-full bg-white hover:bg-coral hover:text-white text-charcoal text-xs sm:text-sm font-bold border border-sage/30 shadow-sm transition">
+                            ☕ ¿Mi perro puede tomar café?
+                        </button>
+                        <button type="button" onclick="askQuickQuestion('¿Los perros pueden comer chocolate?')" class="px-3.5 py-2 rounded-full bg-white hover:bg-coral hover:text-white text-charcoal text-xs sm:text-sm font-bold border border-sage/30 shadow-sm transition">
+                            🍫 ¿Pueden comer chocolate?
+                        </button>
+                        <button type="button" onclick="askQuickQuestion('¿Cada cuánto debo bañar a mi perro?')" class="px-3.5 py-2 rounded-full bg-white hover:bg-coral hover:text-white text-charcoal text-xs sm:text-sm font-bold border border-sage/30 shadow-sm transition">
+                            🛁 ¿Cada cuánto debo bañarlo?
+                        </button>
+                        <button type="button" onclick="askQuickQuestion('¿Mi gato puede tomar leche de vaca?')" class="px-3.5 py-2 rounded-full bg-white hover:bg-coral hover:text-white text-charcoal text-xs sm:text-sm font-bold border border-sage/30 shadow-sm transition">
+                            🥛 ¿Mi gato puede tomar leche?
+                        </button>
+                        <button type="button" onclick="askQuickQuestion('¿Qué frutas sí puede comer mi perro?')" class="px-3.5 py-2 rounded-full bg-white hover:bg-coral hover:text-white text-charcoal text-xs sm:text-sm font-bold border border-sage/30 shadow-sm transition">
+                            🍎 ¿Qué frutas son seguras?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Historial de Chat con Sasha -->
+                <div id="sasha-chat-box" class="bg-white rounded-3xl p-4 sm:p-6 h-80 overflow-y-auto space-y-4 border border-sage-light shadow-inner mb-5">
+                    <!-- Mensaje inicial de bienvenida -->
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-full bg-coral-light flex-shrink-0 flex items-center justify-center text-xl border border-coral/30">
+                            🐶
+                        </div>
+                        <div class="bg-sage-light/70 text-charcoal rounded-2xl rounded-tl-none px-4 py-3 max-w-[85%] text-sm leading-relaxed">
+                            <span class="font-display font-bold text-sage-dark block text-xs mb-0.5">Sasha (Asistente Peluda)</span>
+                            ¡Guau! ¡Hola! Pregúntame lo que quieras sobre alimentación, higiene, vacunas o cuidados de perros y gatitos. Por ejemplo: <em>"¿Mi perro puede tomar café?"</em> 🐾
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario para escribir pregunta -->
+                <form id="sasha-qa-form" class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="sasha-question-input" required placeholder="Escribe tu pregunta aquí (ej. ¿Mi perro puede tomar café?)..." 
+                           class="flex-1 px-5 py-3.5 rounded-2xl bg-white border-2 border-sage/40 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none text-charcoal font-semibold transition">
+                    <button type="submit" class="px-7 py-3.5 rounded-2xl bg-coral hover:bg-coral-dark text-white font-display font-bold text-base shadow-md shadow-coral/25 transition flex items-center justify-center gap-2">
+                        <span>Preguntar</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+
+                <p class="text-[11px] text-warmgray mt-3 text-center">
+                    <i class="fa-solid fa-circle-info text-sage-dark mr-1"></i>
+                    Las respuestas de Sasha son orientativas y educativas. Ante cualquier síntoma o emergencia, agenda una cita con nuestros veterinarios.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECCIÓN AGENDAR CITA INTERACTIVA
+         ========================================== -->
+    <section id="agendar" data-sasha-section="agendar" class="relative z-10 py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 space-y-2">
+                <span class="text-coral font-extrabold uppercase tracking-wider text-sm">Reserva en 1 minuto</span>
+                <h2 class="text-3xl sm:text-4xl font-display font-bold text-charcoal">Agenda la Visita de tu Mascota</h2>
+                <p class="text-warmgray">Sasha te estará esperando en recepción con un premio saludable.</p>
+            </div>
+
+            <div class="bg-white rounded-[2.5rem] p-6 sm:p-10 shadow-xl border border-sage-light relative overflow-hidden">
+                <!-- Formulario -->
+                <form id="appointment-form" class="space-y-6">
+                    <!-- Selector visual de tipo de mascota -->
+                    <div>
+                        <label class="block font-display font-bold text-charcoal mb-3">1. ¿Quién nos visita hoy?</label>
+                        <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="petType" value="Perro" class="peer sr-only" checked>
+                                <div class="p-4 rounded-2xl border-2 border-sage-light peer-checked:border-coral peer-checked:bg-coral-light/40 text-center transition-all hover:bg-cream">
+                                    <span class="text-3xl block mb-1">🐶</span>
+                                    <span class="font-bold text-sm text-charcoal">Perrito</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="petType" value="Gato" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border-2 border-sage-light peer-checked:border-coral peer-checked:bg-coral-light/40 text-center transition-all hover:bg-cream">
+                                    <span class="text-3xl block mb-1">🐱</span>
+                                    <span class="font-bold text-sm text-charcoal">Gatito</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="petType" value="Otro" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border-2 border-sage-light peer-checked:border-coral peer-checked:bg-coral-light/40 text-center transition-all hover:bg-cream">
+                                    <span class="text-3xl block mb-1">🐰</span>
+                                    <span class="font-bold text-sm text-charcoal">Pequeño / Exótico</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="petName" class="block font-bold text-sm text-charcoal mb-2">Nombre de tu mascota *</label>
+                            <input type="text" id="petName" required placeholder="Ej. Toby, Luna, Michi..." 
+                                   class="w-full px-4 py-3.5 rounded-2xl bg-cream border border-sage/40 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none transition">
+                        </div>
+                        <div>
+                            <label for="ownerName" class="block font-bold text-sm text-charcoal mb-2">Tu nombre completo *</label>
+                            <input type="text" id="ownerName" required placeholder="Ej. Ana García" 
+                                   class="w-full px-4 py-3.5 rounded-2xl bg-cream border border-sage/40 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div>
+                            <label for="serviceSelect" class="block font-bold text-sm text-charcoal mb-2">Servicio requerido *</label>
+                            <select id="serviceSelect" class="w-full px-4 py-3.5 rounded-2xl bg-cream border border-sage/40 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none transition">
+                                <option value="Consulta General">🩺 Consulta General</option>
+                                <option value="Vacunación y Desparasitación">💉 Vacunación</option>
+                                <option value="Estética y Spa">🛁 Estética y Spa</option>
+                                <option value="Odontología">🦷 Limpieza Dental</option>
+                                <option value="Cirugía / Rayos X">🩻 Diagnóstico / Cirugía</option>
+                                <option value="Nutrición">🥗 Plan Nutricional</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="appointmentDate" class="block font-bold text-sm text-charcoal mb-2">Fecha preferida *</label>
+                            <input type="date" id="appointmentDate" required 
+                                   class="w-full px-4 py-3.5 rounded-2xl bg-cream border border-sage/40 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none transition">
+                        </div>
+                        <div>
+                            <label for="appointmentTime" class="block font-bold text-sm text-charcoal mb-2">Horario *</label>
+                            <select id="appointmentTime" class="w-full px-4 py-3.5 rounded-2xl bg-cream border border-sage/40 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none transition">
+                                <option value="09:30 AM">09:30 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="01:00 PM">01:00 PM</option>
+                                <option value="04:30 PM">04:30 PM</option>
+                                <option value="06:00 PM">06:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-2xl bg-coral hover:bg-coral-dark text-white font-display font-bold text-xl shadow-lg shadow-coral/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-paw"></i>
+                        Confirmar Cita con Sasha
+                    </button>
+                </form>
+
+                <!-- Estado de Confirmación Animado (Oculto inicialmente) -->
+                <div id="appointment-success" class="hidden text-center py-8 space-y-5">
+                    <div class="w-24 h-24 bg-sage-light text-sage-dark rounded-full mx-auto flex items-center justify-center text-5xl animate-bounce">
+                        🎉
+                    </div>
+                    <h3 class="text-3xl font-display font-bold text-charcoal">¡Cita Agendada con Éxito!</h3>
+                    <p class="text-warmgray max-w-md mx-auto text-lg" id="confirmation-details">
+                        ¡Guau! Ya anotamos a tu mascota en nuestra agenda.
+                    </p>
+                    <div class="bg-cream p-4 rounded-2xl border border-sage/30 max-w-md mx-auto text-sm text-charcoal font-semibold">
+                        📍 Recuerda traer su cartilla de vacunación si es su primera visita.
+                    </div>
+                    <button onclick="resetAppointmentForm()" class="px-6 py-3 rounded-full bg-sage text-white font-bold hover:bg-sage-dark transition">
+                        Agendar otra cita
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER COMPLETO
+         ========================================== -->
+    <footer class="relative z-10 bg-charcoal text-white pt-16 pb-28 sm:pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-700">
+                <!-- Marca -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-coral flex items-center justify-center text-white">
+                            <i class="fa-solid fa-paw text-lg"></i>
+                        </div>
+                        <span class="font-display font-bold text-2xl">Huellitas & Amor</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Medicina veterinaria con calidez humana y amor animal. Cuidando la salud y felicidad de tus compañeros de vida.
+                    </p>
+                    <div class="flex gap-3 pt-2">
+                        <a href="#inicio" class="w-10 h-10 rounded-full bg-gray-800 hover:bg-coral flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#inicio" class="w-10 h-10 rounded-full bg-gray-800 hover:bg-coral flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#inicio" class="w-10 h-10 rounded-full bg-gray-800 hover:bg-coral flex items-center justify-center transition"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Horarios -->
+                <div>
+                    <h4 class="font-display font-bold text-lg mb-4 text-sage">Horarios de Atención</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-300">
+                        <li class="flex justify-between"><span>Lunes a Viernes:</span> <span class="font-bold text-white">9:00 AM - 8:00 PM</span></li>
+                        <li class="flex justify-between"><span>Sábados:</span> <span class="font-bold text-white">9:00 AM - 6:00 PM</span></li>
+                        <li class="flex justify-between"><span>Domingos:</span> <span class="font-bold text-white">10:00 AM - 3:00 PM</span></li>
+                        <li class="pt-2 text-coral font-bold"><i class="fa-solid fa-truck-medical mr-1"></i> Urgencias Veterinarias 24/7</li>
+                    </ul>
+                </div>
+
+                <!-- Contacto -->
+                <div>
+                    <h4 class="font-display font-bold text-lg mb-4 text-sage">Contacto y Ubicación</h4>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-coral mt-1"></i>
+                            <span>Av. Paseo de los Parques #412, Col. Jardines del Valle</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-coral"></i>
+                            <span>(55) 1234-5678 / Urgencias: 55-9876-5432</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-coral"></i>
+                            <span>hola@huellitasyamor.vet</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Botón Ver Código Separado (Requisito Técnico) -->
+                <div>
+                    <h4 class="font-display font-bold text-lg mb-4 text-sage">Para Desarrolladores</h4>
+                    <p class="text-xs text-gray-400 mb-4">
+                        ¿Quieres los archivos separados (HTML, CSS y JS) listos para usar en tu proyecto?
+                    </p>
+                    <button onclick="openCodeModal()" class="w-full py-3 px-4 rounded-xl bg-gray-800 hover:bg-sage hover:text-charcoal text-white font-bold text-sm border border-gray-700 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-code"></i>
+                        Ver Código HTML / CSS / JS
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs text-gray-400 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p>© 2026 Clínica Veterinaria Huellitas & Amor. Todos los derechos reservados.</p>
+                <p>Hecho con 🐾 y mucho cariño junto a Sasha.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         MASCOTA GUÍA INTERACTIVA FLOTANTE ("SASHA")
+         ========================================== -->
+    <div id="sasha-widget" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end max-w-[300px] sm:max-w-[330px]">
+        
+        <!-- Burbuja de diálogo de Sasha -->
+        <div id="sasha-bubble" class="speech-bubble p-4 mb-3 text-sm text-charcoal relative">
+            <button onclick="toggleSashaMinimize()" title="Minimizar a Sasha" class="absolute -top-2.5 -left-2.5 w-6 h-6 rounded-full bg-gray-200 hover:bg-coral hover:text-white text-gray-600 text-xs flex items-center justify-center shadow transition">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+            <div class="flex items-center gap-1.5 mb-1">
+                <span class="font-display font-bold text-coral text-xs uppercase tracking-wider">Sasha dice:</span>
+                <span id="sasha-mood-badge" class="text-xs">🐾</span>
+            </div>
+            <p id="sasha-text" class="font-semibold leading-snug text-charcoal">
+                ¡Guau! ¡Bienvenido a Huellitas & Amor! Haz clic en mí si quieres un consejo o baja para explorar.
+            </p>
+        </div>
+
+        <!-- Avatar SVG Animado de Sasha -->
+        <div id="sasha-avatar-container" onclick="petSasha()" title="¡Haz clic para acariciar a Sasha!" 
+             class="relative cursor-pointer select-none group sasha-body-anim">
+            
+            <!-- Etiqueta flotante de interacción -->
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -left-24 top-8 bg-charcoal text-white text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap shadow">
+                ¡Acaríciame! 💛
+            </span>
+
+            <svg id="sasha-svg" viewBox="0 0 160 165" class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-xl">
+                <!-- Sombra en el suelo -->
+                <ellipse cx="80" cy="155" rx="42" ry="8" fill="rgba(45, 55, 72, 0.15)"/>
+                
+                <!-- Cola animada -->
+                <path class="sasha-tail" d="M48 118 Q20 100 28 82 Q38 85 52 110 Z" fill="#C68B59"/>
+
+                <!-- Patitas traseras -->
+                <ellipse cx="55" cy="142" rx="14" ry="10" fill="#D99B66"/>
+                <ellipse cx="105" cy="142" rx="14" ry="10" fill="#D99B66"/>
+
+                <!-- Cuerpo -->
+                <path d="M52 95 C45 120, 45 145, 65 145 L95 145 C115 145, 115 120, 108 95 Z" fill="#F3C68F"/>
+                
+                <!-- Pecho peludito -->
+                <path d="M65 102 Q80 128 95 102 Z" fill="#FFFDF8"/>
+
+                <!-- Pañuelo Navideño Festivo con Cascabel Dorado -->
+                <path d="M53 93 Q80 106 107 93 L92 118 L68 118 Z" fill="#DC2626"/>
+                <path d="M53 93 Q80 106 107 93" stroke="#15803D" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <!-- Estetoscopio colgando -->
+                <path d="M62 94 C62 115, 75 125, 80 125 C85 125, 98 115, 98 94" stroke="#4D806B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <circle cx="80" cy="127" r="6" fill="#CBD5E1" stroke="#4D806B" stroke-width="2"/>
+                <!-- Cascabel Dorado en el cuello -->
+                <circle cx="80" cy="103" r="5" fill="#FBBF24" stroke="#B45309" stroke-width="1.2"/>
+                <circle cx="80" cy="104.5" r="1.2" fill="#78350F"/>
+
+                <!-- Patitas delanteras -->
+                <rect x="62" y="118" width="12" height="28" rx="6" fill="#F3C68F"/>
+                <rect x="86" y="118" width="12" height="28" rx="6" fill="#F3C68F"/>
+                <ellipse cx="68" cy="146" rx="8" ry="5" fill="#FFFDF8"/>
+                <ellipse cx="92" cy="146" rx="8" ry="5" fill="#FFFDF8"/>
+
+                <!-- Orejas animadas -->
+                <path class="sasha-ear-left" d="M48 45 C25 38, 22 76, 40 82 Z" fill="#C68B59"/>
+                <path class="sasha-ear-right" d="M112 45 C135 38, 138 76, 120 82 Z" fill="#C68B59"/>
+
+                <!-- Cabeza -->
+                <ellipse cx="80" cy="66" rx="36" ry="32" fill="#F3C68F"/>
+                
+                <!-- Gorrito de Santa Claus de Sasha (el pompón se mueve suavemente con su orejita) -->
+                <g transform="translate(80, 36)">
+                    <path d="M-26 4 C-20 -22, 12 -25, 29 -5 C34 1, 37 7, 34 10 C28 8, 21 3, 21 4 Z" fill="#DC2626"/>
+                    <path d="M-10 -14 C4 -19, 20 -12, 29 -5" stroke="#B91C1C" stroke-width="1.8" fill="none" opacity="0.5"/>
+                    <rect x="-29" y="0" width="54" height="10" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+                    <g class="sasha-ear-right">
+                        <circle cx="34" cy="10" r="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+                    </g>
+                </g>
+
+                <!-- Mancha tierna en el ojo derecho -->
+                <circle cx="95" cy="60" r="13" fill="#C68B59" opacity="0.65"/>
+
+                <!-- Cejas expresivas -->
+                <path d="M58 51 Q64 47 70 51" stroke="#8C583A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M90 51 Q96 47 102 51" stroke="#8C583A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+                <!-- Ojos -->
+                <circle cx="65" cy="62" r="5" fill="#2D3748"/>
+                <circle cx="66.5" cy="60.5" r="1.8" fill="#FFF"/>
+                <circle cx="95" cy="62" r="5" fill="#2D3748"/>
+                <circle cx="96.5" cy="60.5" r="1.8" fill="#FFF"/>
+
+                <!-- Mejillas sonrojadas -->
+                <ellipse cx="55" cy="70" rx="5" ry="3" fill="#FF7E5F" opacity="0.5"/>
+                <ellipse cx="105" cy="70" rx="5" ry="3" fill="#FF7E5F" opacity="0.5"/>
+
+                <!-- Hocico -->
+                <ellipse cx="80" cy="76" rx="13" ry="9" fill="#FFFDF8"/>
+                <ellipse cx="80" cy="72" rx="5.5" ry="4" fill="#2D3748"/>
+                
+                <!-- Boca / Lengua feliz -->
+                <path d="M73 80 Q80 86 87 80" stroke="#2D3748" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                <path id="sasha-tongue" d="M76 82 Q80 92 84 82" fill="#FF7E5F"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Botón Minimizado de Sasha (Oculto por defecto) -->
+    <button id="sasha-minimized-btn" onclick="toggleSashaMinimize()" 
+            class="hidden fixed bottom-5 right-5 z-50 bg-coral hover:bg-coral-dark text-white px-4 py-3 rounded-full shadow-xl font-display font-bold flex items-center gap-2 transition-transform hover:scale-105">
+        <span class="text-xl">🐶</span>
+        <span>Llamar a Sasha</span>
+    </button>
+
+    <!-- ==========================================
+         MODAL DETALLE DE SERVICIO / URGENCIAS
+         ========================================== -->
+    <div id="info-modal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border-2 border-sage-light relative animate-[barkBounce_0.3s_ease-out]">
+            <button onclick="closeInfoModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 hover:bg-coral hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-icon" class="w-16 h-16 rounded-2xl bg-sage-light text-3xl flex items-center justify-center mb-4">🩺</div>
+            <h3 id="modal-title" class="text-2xl font-display font-bold text-charcoal mb-2">Título</h3>
+            <p id="modal-desc" class="text-warmgray text-sm leading-relaxed mb-4">Descripción</p>
+            <div id="modal-extra" class="bg-cream p-4 rounded-2xl border border-sage/30 text-sm font-semibold text-charcoal mb-6">
+                Detalles extra
+            </div>
+            <div class="flex gap-3">
+                <a href="#agendar" onclick="closeInfoModal()" class="flex-1 py-3 rounded-xl bg-coral hover:bg-coral-dark text-white font-bold text-center transition">
+                    Agendar este servicio
+                </a>
+                <button onclick="closeInfoModal()" class="px-5 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 font-bold text-charcoal transition">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL CÓDIGO SEPARADO (HTML / CSS / JS)
+         ========================================== -->
+    <div id="code-modal" class="hidden fixed inset-0 z-50 bg-charcoal/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-gray-900 text-gray-100 rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-gray-700 overflow-hidden">
+            <!-- Header Modal -->
+            <div class="px-6 py-4 bg-gray-800 border-b border-gray-700 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <span class="text-coral text-xl"><i class="fa-solid fa-folder-open"></i></span>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-white">Archivos del Proyecto Separados</h3>
+                        <p class="text-xs text-gray-400">Copia cada pestaña en su archivo correspondiente: index.html, styles.css y script.js</p>
+                    </div>
+                </div>
+                <button onclick="closeCodeModal()" class="w-9 h-9 rounded-full bg-gray-700 hover:bg-coral text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Pestañas -->
+            <div class="flex bg-gray-950 px-6 pt-3 gap-2 border-b border-gray-800">
+                <button onclick="switchCodeTab('html')" id="tab-html" class="code-tab px-4 py-2.5 rounded-t-xl font-mono text-sm font-bold bg-gray-900 text-coral border-t border-x border-gray-700">
+                    <i class="fa-brands fa-html5 mr-1.5"></i>index.html
+                </button>
+                <button onclick="switchCodeTab('css')" id="tab-css" class="code-tab px-4 py-2.5 rounded-t-xl font-mono text-sm font-bold text-gray-400 hover:text-white">
+                    <i class="fa-brands fa-css3-alt mr-1.5"></i>styles.css
+                </button>
+                <button onclick="switchCodeTab('js')" id="tab-js" class="code-tab px-4 py-2.5 rounded-t-xl font-mono text-sm font-bold text-gray-400 hover:text-white">
+                    <i class="fa-brands fa-js mr-1.5"></i>script.js
+                </button>
+            </div>
+
+            <!-- Área de Código -->
+            <div class="relative flex-1 overflow-auto p-6 font-mono text-xs sm:text-sm bg-gray-900">
+                <button onclick="copyActiveCode()" id="copy-code-btn" class="sticky top-0 float-right bg-sage hover:bg-sage-dark text-charcoal font-sans font-bold px-4 py-2 rounded-xl shadow-lg transition flex items-center gap-2">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copiar Código</span>
+                </button>
+                <pre id="code-display" class="text-gray-300 whitespace-pre-wrap leading-relaxed"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         ARCHIVO: script.js (Lógica e Interactividad)
+         ========================================== -->
+    <script id="main-script">
+        // 1. Base de datos de Servicios Veterinarios
+        const servicesData = [
+            {
+                id: 'consulta',
+                icon: '🩺',
+                title: 'Consulta General',
+                shortDesc: 'Revisión completa de nariz a colita con enfoque libre de miedo y premios incluidos.',
+                price: '$450 MXN',
+                details: 'Incluye examen físico integral, control de peso, revisión de oídos, ojos, auscultación cardiopulmonar y asesoría preventiva personalizada.'
+            },
+            {
+                id: 'vacunas',
+                icon: '💉',
+                title: 'Vacunación y Desparasitación',
+                shortDesc: 'Esquemas personalizados para cachorros, gatitos y refuerzos anuales.',
+                price: 'Desde $380 MXN',
+                details: 'Utilizamos vacunas de alta gama con cadena de frío certificada y desparasitantes internos/externos de amplio espectro.'
+            },
+            {
+                id: 'estetica',
+                icon: '🛁',
+                title: 'Estética y Spa Relajante',
+                shortDesc: 'Baños dermatológicos, corte de raza, limpieza de oídos y corte de uñas sin jaulas.',
+                price: 'Desde $400 MXN',
+                details: 'Secado silencioso, shampoos hipoalergénicos de avena y manzanilla, y aromaterapia suave para que salgan felices y oliendo delicioso.'
+            },
+            {
+                id: 'cirugia',
+                icon: '🩻',
+                title: 'Cirugía y Rayos X Digital',
+                shortDesc: 'Quirófano equipado con anestesia inhalada y monitoreo multiparámetro.',
+                price: 'Previa valoración',
+                details: 'Esterilizaciones seguras, cirugías de tejidos blandos, ultrasonido y radiología digital con resultados inmediatos.'
+            },
+            {
+                id: 'dental',
+                icon: '🦷',
+                title: 'Odontología Veterinaria',
+                shortDesc: 'Profilaxis dental con ultrasonido para prevenir sarro y mal aliento.',
+                price: '$1,200 MXN',
+                details: 'Limpieza profunda, pulido de esmalte y revisión de encías para alargar la salud cardíaca y renal de tu mascota.'
+            },
+            {
+                id: 'nutricion',
+                icon: '🥗',
+                title: 'Nutrición Clínica',
+                shortDesc: 'Planes alimenticios para alergias, control de peso o etapas senior.',
+                price: '$400 MXN',
+                details: 'Diseño de dietas balanceadas (croqueta premium, dieta húmeda o natural supervisada) adaptadas a su metabolismo.'
+            }
+        ];
+
+        // 2. Diálogos de Sasha por Sección (Scroll Tracking)
+        const sashaSectionDialogues = {
+            inicio: {
+                mood: '🐾',
+                text: '¡Guau! ¡Bienvenido a Huellitas & Amor! Soy Sasha. Baja conmigo para conocer nuestra clínica o haz clic en mí para darte cariño.'
+            },
+            servicios: {
+                mood: '🩺',
+                text: '¡Mira nuestros servicios! Mi favorito es el Spa porque siempre me dan un premio de salmón al terminar. ¡Haz clic en una tarjeta!'
+            },
+            equipo: {
+                mood: '👩‍⚕️',
+                text: '¡Ellos son mis humanos favoritos! La Dra. Valeria y todo el equipo tienen las manos más suaves del mundo.'
+            },
+            tips: {
+                mood: '💡',
+                text: '¡Hora de aprender! Presiona el botón "Otro Tip de Sasha" para compartirte mis mejores secretos de salud peluda.'
+            },
+            preguntas: {
+                mood: '💬',
+                text: '¡Este es mi consultorio favorito! Escríbeme cualquier duda como "¿Mi perro puede tomar café?" y te respondo al instante.'
+            },
+            agendar: {
+                mood: '📅',
+                text: '¿Listo para visitarnos? Llena este formulario rápido y te esperaré moviendo la cola en recepción.'
+            }
+        };
+
+        // 3. Tips y Curiosidades Aleatorias de Sasha
+        const sashaTips = [
+            {
+                title: '¿Sabías que los perros sudan por las almohadillas?',
+                content: 'En días calurosos, evita pasear a tu peludo sobre el asfalto caliente al mediodía. ¡Haz la prueba de los 5 segundos con el dorso de tu mano en el suelo!'
+            },
+            {
+                title: 'El ronroneo de los gatos también es curativo',
+                content: 'Los gatitos ronronean a una frecuencia de 25 a 150 Hz, lo que ayuda a reducir su estrés e incluso favorece la regeneración de tejidos.'
+            },
+            {
+                title: '¡Cuidado con el chocolate y las uvas!',
+                content: 'Aunque te pongamos ojitos tiernos, el chocolate, las uvas, la cebolla y el xilitol son tóxicos para nosotros. ¡Mejor danos premios veterinarios!'
+            },
+            {
+                title: 'Cepillar sus dientes alarga su vida',
+                content: 'Cepillar los dientes de tu perro o gato al menos 3 veces por semana previene infecciones que pueden afectar su corazón y riñones.'
+            },
+            {
+                title: 'Enriquecimiento ambiental diario',
+                content: '15 minutos de juegos de olfato (esconder premios en una toalla) cansan mentalmente a un perro tanto como una caminata de 45 minutos.'
+            }
+        ];
+
+        const sashaClickPhrases = [
+            '¡Guau, guau! ¡Eso se siente genial, sigue así! 💛',
+            '¡Jiji! ¡Me haces cosquillas detrás de las orejas! 🐶✨',
+            '¿Sabías que mover la cola hacia la derecha significa pura felicidad? ¡Mira la mía!',
+            '¡Choca esas cinco patitas! 🐾 Gracias por visitar Huellitas & Amor.',
+            '¡Woof! Recuerda mantener siempre agua fresca en el platito de tu peludo 💧'
+        ];
+
+        let currentTipIndex = 0;
+        let currentSection = 'inicio';
+        let isSashaMinimized = false;
+
+        // Renderizar tarjetas de servicios
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            if (!grid) return;
+            grid.innerHTML = servicesData.map(service => `
+                <div onclick="openServiceModal('${service.id}')" 
+                     class="service-card cursor-pointer bg-cream rounded-3xl p-7 border-2 border-sage-light hover:border-coral/50 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition-transform">
+                            ${service.icon}
+                        </div>
+                        <h3 class="text-xl font-display font-bold text-charcoal mb-2 group-hover:text-coral transition-colors">
+                            ${service.title}
+                        </h3>
+                        <p class="text-warmgray text-sm leading-relaxed mb-4">
+                            ${service.shortDesc}
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-sage-light flex items-center justify-between">
+                        <span class="font-bold text-sm text-sage-dark bg-sage-light px-3 py-1 rounded-full">
+                            ${service.price}
+                        </span>
+                        <span class="text-coral font-bold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Ver detalles <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Interacción al hacer clic/acariciar a Sasha
+        function petSasha() {
+            const avatar = document.getElementById('sasha-avatar-container');
+            const svg = document.getElementById('sasha-svg');
+            const textEl = document.getElementById('sasha-text');
+            const badgeEl = document.getElementById('sasha-mood-badge');
+
+            // Si estaba minimizada, restaurarla
+            if (isSashaMinimized) {
+                toggleSashaMinimize();
+            }
+
+            // Animación de ladrido y cola rápida
+            avatar.classList.remove('sasha-barking');
+            void avatar.offsetWidth; // Reflow para reiniciar animación
+            avatar.classList.add('sasha-barking');
+            svg.classList.add('sasha-happy');
+
+            // Cambiar frase aleatoria
+            const randomPhrase = sashaClickPhrases[Math.floor(Math.random() * sashaClickPhrases.length)];
+            textEl.textContent = randomPhrase;
+            badgeEl.textContent = '💖';
+
+            // Generar corazones flotantes
+            createFloatingHearts(avatar);
+
+            setTimeout(() => {
+                svg.classList.remove('sasha-happy');
+            }, 2500);
+        }
+
+        function createFloatingHearts(container) {
+            const emojis = ['❤️', '🐾', '💛', '✨'];
+            for (let i = 0; i < 4; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'floating-heart';
+                heart.textContent = emojis[i % emojis.length];
+                heart.style.left = (20 + Math.random() * 60) + 'px';
+                heart.style.top = (10 + Math.random() * 30) + 'px';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 1200);
+            }
+        }
+
+        // Minimizar / Restaurar a Sasha
+        function toggleSashaMinimize() {
+            const widget = document.getElementById('sasha-widget');
+            const minBtn = document.getElementById('sasha-minimized-btn');
+            isSashaMinimized = !isSashaMinimized;
+
+            if (isSashaMinimized) {
+                widget.classList.add('hidden');
+                minBtn.classList.remove('hidden');
+            } else {
+                widget.classList.remove('hidden');
+                minBtn.classList.add('hidden');
+            }
+        }
+
+        // Seguir el Scroll y cambiar diálogo según la sección visible
+        function setupScrollObserver() {
+            const sections = document.querySelectorAll('[data-sasha-section]');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const sectionKey = entry.target.getAttribute('data-sasha-section');
+                        if (sectionKey && sectionKey !== currentSection && sashaSectionDialogues[sectionKey]) {
+                            currentSection = sectionKey;
+                            updateSashaDialogue(sashaSectionDialogues[sectionKey]);
+                        }
+                    }
+                });
+            }, { threshold: 0.35 });
+
+            sections.forEach(sec => observer.observe(sec));
+        }
+
+        function updateSashaDialogue(dialogueObj) {
+            const bubble = document.getElementById('sasha-bubble');
+            const textEl = document.getElementById('sasha-text');
+            const badgeEl = document.getElementById('sasha-mood-badge');
+
+            bubble.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                textEl.textContent = dialogueObj.text;
+                badgeEl.textContent = dialogueObj.mood;
+                bubble.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        // Cambiar tip de Sasha
+        function nextSashaTip() {
+            currentTipIndex = (currentTipIndex + 1) % sashaTips.length;
+            const tip = sashaTips[currentTipIndex];
+            document.getElementById('tip-title').textContent = tip.title;
+            document.getElementById('tip-content').textContent = tip.content;
+            petSasha();
+        }
+
+        // Modales de Información y Urgencias
+        function openServiceModal(serviceId) {
+            const service = servicesData.find(s => s.id === serviceId);
+            if (!service) return;
+            document.getElementById('modal-icon').textContent = service.icon;
+            document.getElementById('modal-title').textContent = service.title;
+            document.getElementById('modal-desc').textContent = service.details;
+            document.getElementById('modal-extra').textContent = `Inversión estimada: ${service.price} • Incluye seguimiento vía WhatsApp.`;
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+
+        function triggerEmergencyModal() {
+            document.getElementById('modal-icon').textContent = '🚨';
+            document.getElementById('modal-title').textContent = 'Urgencias Veterinarias 24/7';
+            document.getElementById('modal-desc').textContent = 'Si tu mascota sufrió un accidente, intoxicación o presenta dificultad para respirar, acude de inmediato o llámanos para preparar el área de choque.';
+            document.getElementById('modal-extra').textContent = '📞 Línea directa Urgencias: (55) 9876-5432 • Av. Paseo de los Parques #412';
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('info-modal').classList.add('hidden');
+        }
+
+        // Formulario de Cita
+        function setupAppointmentForm() {
+            const form = document.getElementById('appointment-form');
+            const dateInput = document.getElementById('appointmentDate');
+            
+            // Establecer fecha mínima hoy
+            const today = new Date().toISOString().split('T')[0];
+            if (dateInput) {
+                dateInput.min = today;
+                dateInput.value = today;
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const petName = document.getElementById('petName').value;
+                const ownerName = document.getElementById('ownerName').value;
+                const service = document.getElementById('serviceSelect').value;
+                const date = document.getElementById('appointmentDate').value;
+                const time = document.getElementById('appointmentTime').value;
+                const petType = document.querySelector('input[name="petType"]:checked').value;
+
+                // Ocultar form y mostrar celebración
+                form.classList.add('hidden');
+                const successBox = document.getElementById('appointment-success');
+                successBox.classList.remove('hidden');
+
+                document.getElementById('confirmation-details').innerHTML = `
+                    ¡Guau, <strong>${ownerName}</strong>! Ya reservamos la cita de <strong>${petName}</strong> (${petType}) para <strong>${service}</strong> el día <strong>${date}</strong> a las <strong>${time}</strong>.
+                `;
+
+                // Sasha celebra
+                updateSashaDialogue({
+                    mood: '🎉',
+                    text: `¡Yuju! ¡Qué emoción conocer a ${petName} el ${date}! Ya le estoy guardando un premio delicioso.`
+                });
+                petSasha();
+            });
+        }
+
+        function resetAppointmentForm() {
+            document.getElementById('appointment-form').reset();
+            document.getElementById('appointment-form').classList.remove('hidden');
+            document.getElementById('appointment-success').classList.add('hidden');
+        }
+
+        // ==========================================
+        // CONSULTORIO INTERACTIVO: PREGÚNTALE A SASHA
+        // ==========================================
+        const sashaKnowledgeBase = [
+            {
+                keywords: ['cafe', 'café', 'cafeina', 'cafeína', 'te ', 'té ', 'espresso', 'capuchino'],
+                answer: '¡Nooo, ni una gotita! ☕🚫 El café contiene cafeína (una metilxantina), que es tóxica para perros y gatos. Puede acelerar muchísimo su corazón, causar nerviosismo, temblores, vómitos e incluso convulsiones. Si tu peludo probó café por accidente, ¡llama de inmediato a nuestros veterinarios!',
+                alertVet: true
+            },
+            {
+                keywords: ['chocolate', 'cacao', 'nutella', 'brownie'],
+                answer: '¡Peligro peludo! 🍫🚫 El chocolate contiene teobromina y cafeína, sustancias que los perros y gatos no pueden metabolizar bien. Mientras más oscuro sea el chocolate, más peligroso es. Si comió chocolate, acude pronto a revisión médica.',
+                alertVet: true
+            },
+            {
+                keywords: ['uva', 'uvas', 'pasa', 'pasas'],
+                answer: '¡Mucho cuidado! 🍇🚫 Tanto las uvas frescas como las pasas son altamente tóxicas para los perros y pueden provocar daño renal grave, incluso en cantidades pequeñas. Mejor prémialo con trocitos de manzana sin semillas.',
+                alertVet: true
+            },
+            {
+                keywords: ['cebolla', 'ajo', 'puerro'],
+                answer: '¡Mejor evitarlos! 🧅🚫 La cebolla, el ajo y el cebollín (crudos, cocidos o en polvo) dañan los glóbulos rojos de perros y gatos, pudiendo causar anemia.',
+                alertVet: true
+            },
+            {
+                keywords: ['leche', 'lactosa', 'queso', 'yogur', 'yogurt'],
+                answer: '¡Guau! Aunque en las caricaturas los gatitos toman leche, la mayoría de los perros y gatos adultos son intolerantes a la lactosa 🥛. La leche de vaca puede causarles diarrea y dolor de pancita. ¡Nada mejor que agua fresca y limpia!',
+                alertVet: false
+            },
+            {
+                keywords: ['fruta', 'frutas', 'manzana', 'platano', 'plátano', 'sandia', 'sandía', 'fresa', 'zanahoria'],
+                answer: '¡Yumi! 🍎🥕 Muchas frutas y verduras son premios saludables: manzana (sin semillas), plátano, sandía sin semillas, fresas, arándanos y zanahoria. Siempre en trocitos pequeños y con moderación (máximo 10% de su dieta diaria).',
+                alertVet: false
+            },
+            {
+                keywords: ['baño', 'bañar', 'banar', 'shampoo', 'champú', 'limpiar'],
+                answer: '¡A mí me encanta el spa! 🛁 Por lo general, se recomienda bañar a un perrito cada 3 a 4 semanas con shampoo especial para mascotas (nunca shampoo humano, porque irrita su piel). Si tiene alergias, la Dra. Valeria puede indicarte baños medicados.',
+                alertVet: false
+            },
+            {
+                keywords: ['vacuna', 'vacunas', 'desparasitar', 'desparasitación', 'cachorro'],
+                answer: '¡Las vacunas son nuestro escudo protector! 💉🛡️ Los cachorros y gatitos comienzan su esquema entre las 6 y 8 semanas de vida, y de adultos necesitan refuerzos anuales y desparasitación cada 3 meses.',
+                alertVet: false
+            },
+            {
+                keywords: ['hueso', 'huesos', 'pollo'],
+                answer: '¡Ojo con los huesos cocidos! 🦴⚠️ Los huesos de pollo, res o cerdo cocidos se astillan fácilmente y pueden lastimar su garganta o estómago. Mejor usa mordederas dentales seguras recomendadas por el veterinario.',
+                alertVet: false
+            },
+            {
+                keywords: ['vomito', 'vómito', 'diarrea', 'decaimiento', 'no come', 'sangre', 'enfermo', 'fiebre'],
+                answer: '¡Oh no! 🩺💛 Si tu mascota presenta vómitos persistentes, diarrea, decaimiento o dejó de comer por más de 24 horas, es muy importante que la revise un veterinario pronto para darle el tratamiento adecuado.',
+                alertVet: true
+            }
+        ];
+
+        function normalizeText(text) {
+            return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function getSashaResponse(question) {
+            const cleanQ = normalizeText(question);
+            for (const item of sashaKnowledgeBase) {
+                if (item.keywords.some(kw => cleanQ.includes(normalizeText(kw)))) {
+                    return item;
+                }
+            }
+            return {
+                answer: `¡Guau! Qué buena pregunta sobre "${question}" 🐾. Cada peludito es único según su edad, raza y salud. Para darte una respuesta 100% segura y personalizada, te recomiendo consultarlo directamente con la Dra. Valeria o el Dr. Mateo en consulta.`,
+                alertVet: true
+            };
+        }
+
+        function appendChatMessage(sender, text, showBookingLink = false) {
+            const chatBox = document.getElementById('sasha-chat-box');
+            if (!chatBox) return;
+
+            const wrapper = document.createElement('div');
+            if (sender === 'user') {
+                wrapper.className = 'flex items-start justify-end gap-3';
+                wrapper.innerHTML = `
+                    <div class="bg-coral text-white rounded-2xl rounded-tr-none px-4 py-3 max-w-[80%] text-sm font-semibold shadow-sm">
+                        ${text}
+                    </div>
+                    <div class="w-9 h-9 rounded-full bg-sage text-white flex-shrink-0 flex items-center justify-center text-sm font-bold">
+                        Tú
+                    </div>
+                `;
+            } else {
+                wrapper.className = 'flex items-start gap-3';
+                const extraBtn = showBookingLink 
+                    ? `<div class="mt-2.5 pt-2 border-t border-sage/30">
+                         <a href="#agendar" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-coral-dark hover:underline">
+                            <i class="fa-regular fa-calendar-check"></i> Agendar valoración con nuestros veterinarios →
+                         </a>
+                       </div>` 
+                    : '';
+
+                wrapper.innerHTML = `
+                    <div class="w-10 h-10 rounded-full bg-coral-light flex-shrink-0 flex items-center justify-center text-xl border border-coral/30">
+                        🐶
+                    </div>
+                    <div class="bg-sage-light/70 text-charcoal rounded-2xl rounded-tl-none px-4 py-3 max-w-[85%] text-sm leading-relaxed shadow-sm">
+                        <span class="font-display font-bold text-sage-dark block text-xs mb-0.5">Sasha responde:</span>
+                        <p>${text}</p>
+                        ${extraBtn}
+                    </div>
+                `;
+            }
+
+            chatBox.appendChild(wrapper);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function handleSashaQuestion(questionText) {
+            const trimmed = questionText.trim();
+            if (!trimmed) return;
+
+            // Mostrar pregunta del usuario
+            appendChatMessage('user', trimmed);
+
+            // Animar a Sasha flotante
+            petSasha();
+            updateSashaDialogue({
+                mood: '🤔',
+                text: '¡Déjame olfatear mi enciclopedia veterinaria para responderte!'
+            });
+
+            // Simular breve tiempo de respuesta natural
+            setTimeout(() => {
+                const reply = getSashaResponse(trimmed);
+                appendChatMessage('sasha', reply.answer, reply.alertVet);
+                updateSashaDialogue({
+                    mood: '🐶',
+                    text: '¡Listo! Ya te dejé mi respuesta en el consultorio. ¿Tienes otra duda?'
+                });
+            }, 450);
+        }
+
+        function askQuickQuestion(question) {
+            const input = document.getElementById('sasha-question-input');
+            if (input) input.value = '';
+            handleSashaQuestion(question);
+        }
+
+        function setupSashaQA() {
+            const qaForm = document.getElementById('sasha-qa-form');
+            const qaInput = document.getElementById('sasha-question-input');
+            if (!qaForm || !qaInput) return;
+
+            qaForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const q = qaInput.value;
+                qaInput.value = '';
+                handleSashaQuestion(q);
+            });
+        }
+
+        // Menú Móvil
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // ==========================================
+        // VISOR DE CÓDIGO SEPARADO (HTML / CSS / JS)
+        // ==========================================
+        let currentCodeTab = 'html';
+
+        function openCodeModal() {
+            document.getElementById('code-modal').classList.remove('hidden');
+            switchCodeTab('html');
+        }
+
+        function closeCodeModal() {
+            document.getElementById('code-modal').classList.add('hidden');
+        }
+
+        function switchCodeTab(tab) {
+            currentCodeTab = tab;
+            const display = document.getElementById('code-display');
+            
+            // Actualizar estilos de pestañas
+            ['html', 'css', 'js'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    btn.className = 'code-tab px-4 py-2.5 rounded-t-xl font-mono text-sm font-bold bg-gray-900 text-coral border-t border-x border-gray-700';
+                } else {
+                    btn.className = 'code-tab px-4 py-2.5 rounded-t-xl font-mono text-sm font-bold text-gray-400 hover:text-white';
+                }
+            });
+
+            if (tab === 'css') {
+                display.textContent = document.getElementById('main-styles').textContent.trim();
+            } else if (tab === 'js') {
+                display.textContent = document.getElementById('main-script').textContent.trim();
+            } else {
+                // Versión limpia de HTML enlazando styles.css y script.js
+                display.textContent = `<!-- ARCHIVO: index.html -->
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Veterinaria Huellitas & Amor | Con Sasha</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Enlace a tu hoja de estilos separada -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Contenido completo de la clínica y widget SVG de Sasha -->
+    ${document.querySelector('header').outerHTML}
+    
+    <!-- Secciones: #inicio, #servicios, #equipo, #tips, #agendar y Footer -->
+    <!-- (Usa el código completo de esta página enlazando styles.css y script.js) -->
+
+    <!-- Enlace a tu archivo JavaScript separado -->
+    <script src="script.js"><\/script>
+</body>
+</html>`;
+            }
+        }
+
+        function copyActiveCode() {
+            const codeText = document.getElementById('code-display').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = codeText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const btn = document.getElementById('copy-code-btn');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>¡Copiado!</span>';
+            setTimeout(() => btn.innerHTML = originalHTML, 2000);
+        }
+
+        // Inicialización general al cargar
+        window.addEventListener('DOMContentLoaded', () => {
+            renderServices();
+            setupScrollObserver();
+            setupAppointmentForm();
+            setupSashaQA();
+        });
+    </script>
+</body>
+</html>
